@@ -7,6 +7,7 @@ import { getBudget } from "@/lib/budget";
 import { currentMonthRange, todayInTokyo } from "@/lib/month";
 import ExpenseForm from "@/components/ExpenseForm";
 import SummaryCard from "@/components/SummaryCard";
+import CategoryBars from "@/components/CategoryBars";
 import ExpenseList from "@/components/ExpenseList";
 import { logout } from "./login/actions";
 
@@ -41,6 +42,12 @@ async function SummarySection() {
   return <SummaryCard monthLabel={currentMonthRange().label} total={total} budget={budget} />;
 }
 
+// カテゴリ別の横棒グラフ
+async function CategorySection() {
+  const expenses = await getThisMonthExpenses();
+  return <CategoryBars expenses={expenses} />;
+}
+
 // 今月の支出一覧
 async function ListSection() {
   const expenses = await getThisMonthExpenses();
@@ -69,6 +76,13 @@ export default function Home() {
       <section className={cardClass}>
         <Suspense fallback={<Loading />}>
           <SummarySection />
+        </Suspense>
+      </section>
+
+      <section className={cardClass}>
+        <h2 className="mb-3 font-semibold">何に使った？</h2>
+        <Suspense fallback={<Loading />}>
+          <CategorySection />
         </Suspense>
       </section>
 
