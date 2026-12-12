@@ -1,4 +1,5 @@
 import type { Expense } from "@/lib/expenses";
+import DeleteButton from "./DeleteButton";
 
 // 支出の一覧（新しい順）
 export default function ExpenseList({ expenses }: { expenses: Expense[] }) {
@@ -20,6 +21,10 @@ export default function ExpenseList({ expenses }: { expenses: Expense[] }) {
               {e.memo && `　${e.memo}`}
             </p>
           </div>
+          <DeleteButton
+            id={e.id}
+            label={`${e.spent_on.slice(5).replace("-", "/")} の ${e.category} ${e.amount.toLocaleString()}円`}
+          />
         </li>
       ))}
     </ul>

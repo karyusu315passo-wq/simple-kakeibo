@@ -37,3 +37,17 @@ export async function addExpense(_prev: FormState, formData: FormData): Promise<
   revalidatePath("/"); // 一覧や合計を最新にする
   return { ok: true };
 }
+
+// 支出を削除する
+// （Row Level Security があるので、他の人の支出の id を送られても削除されない）
+export async function deleteExpense(id: string): Promise<{ error: string } | null> {
+  const supabase = await createClient();
+  const { error } = await supabase.from("expenses").delete().eq("id", id);
+
+  if (error) {
+    return { error: `削除できませんでした：${error.message}` };
+  }
+
+  revalidatePath("/");
+  return null;
+}
