@@ -12,6 +12,8 @@ import ExpenseForm from "@/components/ExpenseForm";
 import ExpenseList from "@/components/ExpenseList";
 import SummaryCard from "@/components/SummaryCard";
 import CategoryBars from "@/components/CategoryBars";
+import Message from "@/components/Message";
+import { getStreak } from "@/lib/streak";
 import { logout } from "./login/actions";
 
 // ログイン中のユーザーを表示する部分
@@ -37,9 +39,26 @@ async function UserBar() {
 
 // 今月の合計・予算・残り金額
 async function SummarySection() {
-  const [expenses, budget, theme] = await Promise.all([getThisMonthExpenses(), getBudget(), getTheme()]);
+  const [expenses, budget, theme, streak] = await Promise.all([
+    getThisMonthExpenses(),
+    getBudget(),
+    getTheme(),
+    getStreak(),
+  ]);
   const total = expenses.reduce((sum, e) => sum + e.amount, 0);
-  return <SummaryCard monthLabel={currentMonthRange().label} total={total} budget={budget} theme={theme} />;
+
+  // 今月いちばん多いカテゴリ
+  const byCategory = new Map<string, number>();
+  for (const e of expenses) {
+    byCategory.set(e.category, (byCategory.get(e.category) ?? 0) + e.amount);
+  }
+  const topCategory = [...byCategory.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] ?? null;
+
+  return (
+    <SummaryCard monthLabel={currentMonthRange().label} total={total} budget={budget} theme={theme}>
+      <Message theme={theme} streak={streak} total={total} budget={budget} topCategory={topCategory} />
+    </SummaryCard>
+  );
 }
 
 // カテゴリ別の横棒グラフ
