@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { createClient } from "@/lib/supabase/server";
 import { currentMonthRange } from "@/lib/month";
 
@@ -12,7 +13,8 @@ export type Expense = {
 
 // 今月の自分の支出を、新しい順に取り出す
 // （Row Level Security があるので、自分の支出しか返ってこない）
-export async function getThisMonthExpenses(): Promise<Expense[]> {
+// cache で包むと、一覧・合計・グラフで使っても問い合わせは1回で済む
+export const getThisMonthExpenses = cache(async (): Promise<Expense[]> => {
   // 先に接続を作る（createClient の中で、現在時刻を使ってよい状態にしている）
   const supabase = await createClient();
   const { start, end } = currentMonthRange();
@@ -28,4 +30,4 @@ export async function getThisMonthExpenses(): Promise<Expense[]> {
     throw new Error(`支出を読み込めませんでした：${error.message}`);
   }
   return data;
-}
+});

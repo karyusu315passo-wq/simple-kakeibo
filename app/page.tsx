@@ -2,8 +2,11 @@ import { Suspense } from "react";
 import { io } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { getThisMonthExpenses } from "@/lib/expenses";
-import { todayInTokyo } from "@/lib/month";
+import Link from "next/link";
+import { getBudget } from "@/lib/budget";
+import { currentMonthRange, todayInTokyo } from "@/lib/month";
 import ExpenseForm from "@/components/ExpenseForm";
+import SummaryCard from "@/components/SummaryCard";
 import ExpenseList from "@/components/ExpenseList";
 import { logout } from "./login/actions";
 
@@ -31,6 +34,13 @@ async function AddSection() {
   return <ExpenseForm today={todayInTokyo()} />;
 }
 
+// 今月の合計・予算・残り金額
+async function SummarySection() {
+  const [expenses, budget] = await Promise.all([getThisMonthExpenses(), getBudget()]);
+  const total = expenses.reduce((sum, e) => sum + e.amount, 0);
+  return <SummaryCard monthLabel={currentMonthRange().label} total={total} budget={budget} />;
+}
+
 // 今月の支出一覧
 async function ListSection() {
   const expenses = await getThisMonthExpenses();
@@ -46,10 +56,21 @@ const cardClass = "rounded-lg bg-white p-4 shadow";
 export default function Home() {
   return (
     <main className="mx-auto flex w-full max-w-xl flex-1 flex-col gap-4 px-4 py-8">
-      <h1 className="text-2xl font-bold">シンプル家計簿</h1>
+      <div className="flex items-center justify-between">
+        <h1 className="text-2xl font-bold">シンプル家計簿</h1>
+        <Link href="/settings" className="text-sm text-blue-600 underline">
+          設定
+        </Link>
+      </div>
       <Suspense fallback={<Loading />}>
         <UserBar />
       </Suspense>
+
+      <section className={cardClass}>
+        <Suspense fallback={<Loading />}>
+          <SummarySection />
+        </Suspense>
+      </section>
 
       <section className={cardClass}>
         <h2 className="mb-3 font-semibold">支出を追加</h2>
