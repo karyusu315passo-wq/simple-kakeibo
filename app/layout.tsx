@@ -1,5 +1,15 @@
 import type { Metadata } from "next";
+import { Zen_Maru_Gothic } from "next/font/google";
 import "./globals.css";
+
+// テーマ「ぽけっと」で使う、丸みのある書体
+// 日本語の文字は数が多いので、先読み（preload）はしない
+const maru = Zen_Maru_Gothic({
+  weight: ["500", "700"],
+  preload: false,
+  display: "swap",
+  variable: "--font-maru",
+});
 
 export const metadata: Metadata = {
   title: "シンプル家計簿",
@@ -8,8 +18,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ja" className="h-full antialiased">
-      <body className="flex min-h-full flex-col bg-zinc-50 text-zinc-900">{children}</body>
+    <html lang="ja" className={`${maru.variable} h-full antialiased`}>
+      <body className="flex min-h-full flex-col">{children}</body>
     </html>
   );
 }

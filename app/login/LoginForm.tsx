@@ -15,17 +15,17 @@ export default function LoginForm() {
 
   return (
     <form action={isLogin ? loginAction : signupAction} className="flex flex-col gap-4">
-      <label className="flex flex-col gap-1 text-sm">
+      <label className="flex flex-col gap-1 text-sm text-muted">
         メールアドレス
         <input
           type="email"
           name="email"
           required
           autoComplete="email"
-          className="rounded border border-zinc-300 px-3 py-2 text-base"
+          className="field"
         />
       </label>
-      <label className="flex flex-col gap-1 text-sm">
+      <label className="flex flex-col gap-1 text-sm text-muted">
         パスワード（6文字以上）
         <input
           type="password"
@@ -33,16 +33,16 @@ export default function LoginForm() {
           required
           minLength={6}
           autoComplete={isLogin ? "current-password" : "new-password"}
-          className="rounded border border-zinc-300 px-3 py-2 text-base"
+          className="field"
         />
       </label>
 
-      {state?.error && <p className="text-sm text-red-600">{state.error}</p>}
+      {state?.error && <p className="text-sm text-bad">{state.error}</p>}
 
       <button
         type="submit"
         disabled={pending}
-        className="rounded bg-blue-600 py-2 font-medium text-white hover:bg-blue-700 disabled:opacity-50"
+        className="btn-primary"
       >
         {pending ? "送信中…" : isLogin ? "ログイン" : "新規登録"}
       </button>
@@ -50,7 +50,7 @@ export default function LoginForm() {
       <button
         type="button"
         onClick={() => setMode(isLogin ? "signup" : "login")}
-        className="text-sm text-blue-600 underline"
+        className="link text-sm"
       >
         {isLogin ? "はじめての方は新規登録" : "登録済みの方はログイン"}
       </button>

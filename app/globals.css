@@ -1,5 +1,152 @@
 @import "tailwindcss";
 
+/* ===== テーマの色や形を Tailwind のクラスとして使えるようにする =====
+   例：bg-card（カードの背景）、text-muted（うすい文字）、rounded-card（カードの角） */
+@theme inline {
+  --color-app: var(--app-bg);
+  --color-card: var(--card-bg);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-soft: var(--soft);
+  --color-primary: var(--primary);
+  --color-primary-ink: var(--primary-ink);
+  --color-bar: var(--bar);
+  --color-good: var(--good);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --radius-card: var(--r-card);
+  --radius-ctl: var(--r-ctl);
+  --font-theme: var(--theme-font);
+}
+
+/* ===== テーマ「ぽけっと」：クリーム色・ピンク・丸い形・大きめの文字（初期値） ===== */
+:root,
+[data-theme="pocket"] {
+  --app-bg: #fff7ec;
+  --card-bg: #ffffff;
+  --ink: #4a3a3a;
+  --muted: #8c7676;
+  --line: #f6e2d6;
+  --soft: #ffeef3;
+  --primary: #d9467a;
+  --primary-ink: #ffffff;
+  --bar: #f07aa2;
+  --good: #23946a;
+  --warn: #c76f00;
+  --bad: #d63a3f;
+  --r-card: 1.5rem;
+  --r-ctl: 0.9rem;
+  --card-shadow: 0 6px 18px rgba(217, 70, 122, 0.1);
+  --card-border: 0 solid transparent;
+  --ctl-pad: 0.75rem 1rem;
+  --ctl-size: 1.125rem;
+  --theme-font: var(--font-maru), system-ui, sans-serif;
+}
+
+/* ===== テーマ「モノトーン」：白とグレー・紺1色・細い線・標準の文字 ===== */
+[data-theme="mono"] {
+  --app-bg: #f6f6f4;
+  --card-bg: #ffffff;
+  --ink: #1d1d1f;
+  --muted: #6b6b6e;
+  --line: #e3e3e0;
+  --soft: #f1f1ef;
+  --primary: #1f2a44;
+  --primary-ink: #ffffff;
+  --bar: #1f2a44;
+  --good: #1f6f50;
+  --warn: #9a5b00;
+  --bad: #b3261e;
+  --r-card: 0.5rem;
+  --r-ctl: 0.3rem;
+  --card-shadow: none;
+  --card-border: 1px solid var(--line);
+  --ctl-pad: 0.5rem 0.75rem;
+  --ctl-size: 1rem;
+  --theme-font: system-ui, "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+}
+
 body {
   font-family: system-ui, "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+}
+
+/* ===== テーマに合わせて形が変わる部品 ===== */
+@layer components {
+  /* テーマを当てる一番外側 */
+  .theme-root {
+    flex: 1;
+    background: var(--app-bg);
+    color: var(--ink);
+    font-family: var(--theme-font);
+  }
+  /* 白い箱 */
+  .card {
+    background: var(--card-bg);
+    border-radius: var(--r-card);
+    box-shadow: var(--card-shadow);
+    border: var(--card-border);
+    padding: 1.25rem;
+  }
+  /* 入力欄 */
+  .field {
+    border: 1px solid var(--line);
+    border-radius: var(--r-ctl);
+    background: var(--card-bg);
+    padding: var(--ctl-pad);
+    font-size: var(--ctl-size);
+    color: var(--ink);
+    width: 100%;
+  }
+  .field:focus {
+    outline: 2px solid var(--primary);
+    outline-offset: 1px;
+  }
+  /* メインのボタン */
+  .btn-primary {
+    border-radius: var(--r-ctl);
+    background: var(--primary);
+    color: var(--primary-ink);
+    padding: var(--ctl-pad);
+    font-size: var(--ctl-size);
+    font-weight: 700;
+  }
+  .btn-primary:hover {
+    filter: brightness(1.08);
+  }
+  .btn-primary:disabled {
+    opacity: 0.5;
+  }
+  /* 削除などの、気をつけて押すボタン（赤い枠） */
+  .btn-danger {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    flex-shrink: 0;
+    border: 1.5px solid var(--bad);
+    border-radius: var(--r-ctl);
+    background: var(--card-bg);
+    color: var(--bad);
+    padding: 0.35rem 0.8rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+  .btn-danger:hover {
+    background: var(--bad);
+    color: #ffffff;
+  }
+  .btn-danger:disabled {
+    opacity: 0.5;
+  }
+  /* 文字のリンク */
+  .link {
+    color: var(--primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+/* カテゴリの絵文字は「モノトーン」では表示しない */
+[data-theme="mono"] .theme-icon {
+  display: none;
 }

@@ -2,10 +2,12 @@
 
 import { useActionState, useEffect, useRef } from "react";
 import { addExpense } from "@/app/actions";
-import { CATEGORIES } from "@/lib/categories";
+import { CATEGORIES, CATEGORY_ICONS } from "@/lib/categories";
+import { WORDS, type Theme } from "@/lib/themes";
 
 // 支出の追加フォーム（入力は4項目だけ）
-export default function ExpenseForm({ today }: { today: string }) {
+export default function ExpenseForm({ today, theme }: { today: string; theme: Theme }) {
+  const w = WORDS[theme];
   const [state, formAction, pending] = useActionState(addExpense, null);
   const formRef = useRef<HTMLFormElement>(null);
 
@@ -19,16 +21,14 @@ export default function ExpenseForm({ today }: { today: string }) {
     }
   }, [state]);
 
-  const inputClass = "rounded border border-zinc-300 px-3 py-2 text-base";
-
   return (
     <form ref={formRef} action={formAction} className="grid grid-cols-2 gap-3">
-      <label className="flex flex-col gap-1 text-sm">
-        日付
-        <input type="date" name="spent_on" defaultValue={today} required className={inputClass} />
+      <label className="flex flex-col gap-1 text-sm text-muted">
+        {w.date}
+        <input type="date" name="spent_on" defaultValue={today} required className="field" />
       </label>
-      <label className="flex flex-col gap-1 text-sm">
-        金額（円）
+      <label className="flex flex-col gap-1 text-sm text-muted">
+        {w.amount}
         <input
           type="number"
           name="amount"
@@ -37,34 +37,28 @@ export default function ExpenseForm({ today }: { today: string }) {
           inputMode="numeric"
           required
           placeholder="例：1200"
-          className={inputClass}
+          className="field"
         />
       </label>
-      <label className="flex flex-col gap-1 text-sm">
-        カテゴリ
-        <select name="category" defaultValue={CATEGORIES[0]} className={inputClass}>
+      <label className="flex flex-col gap-1 text-sm text-muted">
+        {w.category}
+        <select name="category" defaultValue={CATEGORIES[0]} className="field">
           {CATEGORIES.map((c) => (
             <option key={c} value={c}>
-              {c}
+              {theme === "pocket" ? `${CATEGORY_ICONS[c]} ${c}` : c}
             </option>
           ))}
         </select>
       </label>
-      <label className="flex flex-col gap-1 text-sm">
-        メモ（任意）
-        <input type="text" name="memo" maxLength={100} placeholder="例：ランチ" className={inputClass} />
+      <label className="flex flex-col gap-1 text-sm text-muted">
+        {w.memo}
+        <input type="text" name="memo" maxLength={100} placeholder="例：ランチ" className="field" />
       </label>
 
-      {state && "error" in state && (
-        <p className="col-span-2 text-sm text-red-600">{state.error}</p>
-      )}
+      {state && "error" in state && <p className="col-span-2 text-sm text-bad">{state.error}</p>}
 
-      <button
-        type="submit"
-        disabled={pending}
-        className="col-span-2 rounded bg-blue-600 py-2 font-medium text-white hover:bg-blue-700 disabled:opacity-50"
-      >
-        {pending ? "追加中…" : "追加する"}
+      <button type="submit" disabled={pending} className="btn-primary col-span-2">
+        {pending ? w.adding : w.add}
       </button>
     </form>
   );

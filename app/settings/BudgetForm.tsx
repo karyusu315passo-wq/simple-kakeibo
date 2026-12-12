@@ -10,7 +10,7 @@ export default function BudgetForm({ current }: { current: number | null }) {
 
   return (
     <form action={formAction} className="flex flex-col gap-3">
-      <label className="flex flex-col gap-1 text-sm">
+      <label className="flex flex-col gap-1 text-sm text-muted">
         月の予算（円）
         <input
           type="number"
@@ -21,21 +21,21 @@ export default function BudgetForm({ current }: { current: number | null }) {
           required
           defaultValue={current ?? ""}
           placeholder="例：50000"
-          className="rounded border border-zinc-300 px-3 py-2 text-base"
+          className="field"
         />
       </label>
 
-      {state && "error" in state && <p className="text-sm text-red-600">{state.error}</p>}
+      {state && "error" in state && <p className="text-sm text-bad">{state.error}</p>}
       {state && "ok" in state && (
-        <p className="text-sm text-green-700">
-          保存しました。<Link href="/" className="underline">ホームに戻る</Link>
+        <p className="text-sm text-good">
+          保存しました。<Link href="/" className="link">ホームに戻る</Link>
         </p>
       )}
 
       <button
         type="submit"
         disabled={pending}
-        className="rounded bg-blue-600 py-2 font-medium text-white hover:bg-blue-700 disabled:opacity-50"
+        className="btn-primary"
       >
         {pending ? "保存中…" : "保存する"}
       </button>
