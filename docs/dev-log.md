@@ -5,3 +5,16 @@
 - **原因**：課題の条件を Claude に伝える前に作業を頼んだため
 - **解決方法**：作ったコードを削除して一から作り直すことにした。同じことが起きないよう、CLAUDE.md に「いきなり実装しない。必ず Plan Mode で設計 → 確認 → 実装」というルールを書いた
 - **使った Claude Code の機能**：/init（CLAUDE.md の生成）、スキル（/dev-log・/article の作成）
+
+## 2026-12-12：vercel login ができなかった
+- **起きたこと**：① Claude Code の `!` で `vercel login` を実行したら、120秒で打ち切られてログインできなかった ② PowerShell で `vercel login` と打つと「このシステムではスクリプトの実行が無効になっている」という赤いエラーが出た ③ `vercel.cmd` だけ打ったら「System32 フォルダを公開しますか？」と聞かれた
+- **原因**：① ブラウザでの承認が時間内に終わらなかった ② PowerShell の実行ポリシーが Restricted（スクリプトを実行できない設定）だった ③ `login` を付け忘れた
+- **解決方法**：PowerShell で `vercel.cmd login` と打ち、表示されたリンクから「Allow Access」を押した。③ は N を押して中止した
+- **使った Claude Code の機能**：スクリーンショットを渡して画面の意味を Claude に聞いた
+- **かかった時間**：約15分
+
+## 2026-12-12：Supabase の追加が途中で止まった
+- **起きたこと**：`vercel integration add supabase` を実行したら、利用規約への同意が必要と表示されて止まった
+- **原因**：Vercel Marketplace の連携は、最初に一度だけブラウザで規約に同意する必要がある
+- **解決方法**：表示されたリンクを開いて規約に同意し、もう一度コマンドを実行した。環境変数は `.env.local` に自動で入った
+- **使った Claude Code の機能**：Vercel プラグイン（Marketplace の手順）
